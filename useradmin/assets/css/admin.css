@@ -1,0 +1,121 @@
+:root {
+  --navy: #0f172a; /* Deep Navy for Sidebar */
+  --accent: #38bdf8; /* Light Blue for highlight */
+  --bg-light: #f8fafc; /* Soft background */
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  background-color: var(--bg-light);
+  overflow-x: hidden;
+}
+
+/* --- THE HEADER --- */
+.admin-header {
+  height: 65px;
+  background: var(--white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+/* --- THE SIDEBAR (Overlay Drawer) --- */
+#sidebar {
+  width: 280px;
+  background-color: var(--navy) !important;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -280px; /* Hidden by default */
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 15px 0 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Slide in when active */
+#sidebar.active {
+  transform: translateX(280px);
+}
+
+/* Sidebar Links - Clean & High Contrast */
+.nav-item {
+  padding: 18px 25px;
+  color: #94a3b8; /* Muted grey initially */
+  text-decoration: none;
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+  transition: 0.3s;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  border-left: 4px solid var(--accent);
+}
+
+/* --- MAIN CONTENT (Always 100% Width) --- */
+#content {
+  margin-top: 65px;
+  padding: 30px;
+  width: 100%;
+  min-height: calc(100vh - 65px);
+  transition: filter 0.3s ease;
+}
+
+/* Blur effect on the whole page when sidebar is out */
+body.sidebar-open #content,
+body.sidebar-open .admin-header {
+  filter: blur(8px);
+  pointer-events: none; /* Can't click background while menu is open */
+}
+
+/* --- RESPONSIVE CARDS --- */
+.grid-container,
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --- MISC --- */
+.user-avatar {
+  width: 35px;
+  height: 35px;
+  background: var(--accent);
+  color: var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
